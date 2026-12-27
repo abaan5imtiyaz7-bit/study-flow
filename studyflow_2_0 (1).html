@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081426">
+<title>StudyFlow 2.0 — Student Workspace</title>
+<style>
+:root{--bg:#071426;--bg2:#0b1d35;--panel:#102640;--panel2:#15314e;--line:#244563;--text:#edf6ff;--muted:#9db4ca;--blue:#63c8ff;--cyan:#69e3e0;--green:#7be0b0;--amber:#ffd17a;--danger:#ff9eaa}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% -10%,#173d60 0,transparent 38%),linear-gradient(155deg,var(--bg2),var(--bg) 60%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+main{max-width:900px;margin:auto;padding:18px 15px 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:17px}.logo{font-size:20px;font-weight:900;letter-spacing:2px}.logo b{color:var(--blue)}.version{border:1px solid #286083;color:var(--cyan);background:#0c2941;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:700}
+.hero{border:1px solid #275477;border-radius:20px;padding:20px;background:linear-gradient(125deg,#123654,#102746 60%,#172b50);box-shadow:0 14px 35px #020a1680}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:1.5px;font-weight:800}.hero h1{font-size:29px;line-height:1.13;margin:8px 0}.muted{color:var(--muted)}.hero p{margin:6px 0 0;max-width:580px;line-height:1.5}
+.nav{display:flex;gap:7px;overflow:auto;margin:15px 0 18px;padding-bottom:3px}.nav button{white-space:nowrap;background:#102640;color:var(--muted);border:1px solid var(--line);padding:9px 13px}.nav button.active{background:#17476b;color:white;border-color:#3988b6}
+.page{display:none}.page.active{display:block}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}.card{background:linear-gradient(145deg,#102740,#0d2138);border:1px solid var(--line);border-radius:16px;padding:15px}.stat{font-size:27px;font-weight:850;margin-top:5px}.statlabel{font-size:12px;color:var(--muted)}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:20px 0 10px}.sectionhead h2,.card h2{font-size:17px;margin:0}.smallmuted{font-size:12px;color:var(--muted)}
+input,select,textarea{font:inherit;border:1px solid #2a4a67;border-radius:10px;padding:11px;background:#081a2d;color:var(--text);width:100%;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--blue)}label{display:block;font-size:12px;color:var(--muted);margin:10px 0 5px}button{font:inherit;border:0;border-radius:10px;padding:11px 14px;background:linear-gradient(120deg,#48b8ef,#6adbd9);color:#04172a;font-weight:800;cursor:pointer}button.secondary{background:#17344f;color:var(--text);border:1px solid #2a4a67}button.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}button.danger{background:#402536;color:#ffc1ca;border:1px solid #704054}button:active{transform:scale(.98)}.row{display:flex;gap:8px;align-items:center}.row>*{min-width:0}.row input{flex:1}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.task{display:flex;align-items:center;gap:9px;background:#0a1c30;border:1px solid #1f3c57;padding:10px;border-radius:12px;margin:8px 0}.task input[type=checkbox]{width:18px;height:18px;accent-color:var(--cyan);flex:0 0 auto}.task span{flex:1;overflow-wrap:anywhere}.task.done span{text-decoration:line-through;color:#8199ae}.taskmeta{font-size:11px;color:var(--muted);display:block;margin-top:3px}.empty{padding:13px 2px;color:var(--muted);font-size:13px}.bar{height:9px;background:#07172a;border-radius:20px;overflow:hidden;border:1px solid #23435f}.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4bb7f0,#6ce2d7);border-radius:20px}.subjectrow{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:11px;background:#0a1c30;border:1px solid #1f3c57;border-radius:12px;margin:8px 0}.subjectrow strong{display:block}.badge{font-size:11px;color:var(--cyan);background:#10354a;border:1px solid #24556a;border-radius:20px;padding:4px 8px}.tip{background:#0b3041;border:1px solid #1c5868;border-radius:12px;padding:12px;color:#c5eff4;font-size:13px;line-height:1.5}.planitem{border-left:3px solid var(--blue);padding:10px 12px;margin:9px 0;background:#0a1c30;border-radius:0 10px 10px 0}.planitem strong{display:block}.planitem small{color:var(--muted)}.foot{font-size:11px;line-height:1.5;color:#8098ad;margin-top:20px}
+@media(max-width:560px){.grid{grid-template-columns:1fr 1fr}.grid .card:last-child{grid-column:1/-1}.two,.three{grid-template-columns:1fr}.hero h1{font-size:26px}.card{padding:13px}}
+</style>
+</head>
+<body><main>
+<header class="top"><div class="logo">STUDY<b>FLOW</b></div><span class="version">VERSION 2.0 · JUNIOR</span></header>
+<section class="hero"><div class="eyebrow">YOUR PERSONAL STUDY WORKSPACE</div><h1>Make progress<br>visible.</h1><p class="muted">Organise subjects, stay on top of homework and build a realistic revision plan.</p></section>
+<nav class="nav" aria-label="Main sections">
+<button class="active" data-page="home">Overview</button><button data-page="subjects">Subjects</button><button data-page="planner">Study planner</button><button data-page="tasksPage">Homework</button>
+</nav>
+
+<section id="home" class="page active">
+ <div class="grid">
+  <div class="card"><div class="statlabel">Tasks completed</div><div class="stat" id="statDone">0</div></div>
+  <div class="card"><div class="statlabel">Still to do</div><div class="stat" id="statLeft">0</div></div>
+  <div class="card"><div class="statlabel">Revision topics done</div><div class="stat" id="statRevision">0/0</div></div>
+ </div>
+ <div class="card"><div class="sectionhead" style="margin-top:0"><h2>This week's progress</h2><span class="badge" id="weekPercent">0%</span></div><div class="bar"><i id="weekBar"></i></div><p class="smallmuted" id="weekText">Complete a task to start tracking your progress.</p></div>
+ <div class="sectionhead"><h2>Upcoming exam</h2><span class="smallmuted">Your next milestone</span></div>
+ <div class="card" id="homeExam"><div class="empty">No exam saved. Add one in the Study planner.</div></div>
+ <div class="sectionhead"><h2>Next tasks</h2><button class="secondary" onclick="showPage('tasksPage')">View all</button></div>
+ <div id="homeTasks"><div class="empty">No tasks yet.</div></div>
+</section>
+
+<section id="subjects" class="page">
+ <div class="sectionhead"><h2>Your subjects</h2><span class="smallmuted">Organise your learning</span></div>
+ <div class="card">
+  <div class="two"><div><label for="subName">Subject name</label><input id="subName" maxlength="35" placeholder="e.g. Mathematics"></div><div><label for="subPriority">Priority</label><select id="subPriority"><option>Normal</option><option>High</option><option>Needs attention</option></select></div></div>
+  <button id="addSubject" style="width:100%;margin-top:12px">Add subject</button>
+ </div>
+ <div id="subjectList" style="margin-top:12px"><div class="empty">Add the subjects you are studying.</div></div>
+ <div class="tip" style="margin-top:14px">Tip: mark a subject “Needs attention” if you want to give it more time in your weekly plan.</div>
+</section>
+
+<section id="planner" class="page">
+ <div class="sectionhead"><h2>Personal study planner</h2><span class="badge">Build a balanced week</span></div>
+ <div class="card">
+  <p class="smallmuted" style="margin-top:0">Set a realistic amount of time. StudyFlow will spread your subjects across your available days.</p>
+  <div class="two"><div><label for="hours">Study time per day (minutes)</label><select id="hours"><option value="30">30 minutes</option><option value="45" selected>45 minutes</option><option value="60">60 minutes</option><option value="90">90 minutes</option><option value="120">120 minutes</option></select></div><div><label for="days">Study days per week</label><select id="days"><option value="5">5 days</option><option value="6" selected>6 days</option><option value="7">7 days</option></select></div></div>
+  <label for="planFocus">Main focus this week</label><select id="planFocus"><option value="balanced">Balanced revision</option><option value="exam">Prepare for an upcoming exam</option><option value="catchup">Catch up on difficult topics</option></select>
+  <button id="makePlan" style="width:100%;margin-top:12px">Generate my study plan</button>
+ </div>
+ <div class="sectionhead"><h2>Your weekly plan</h2><span class="smallmuted">Suggested routine</span></div>
+ <div id="planOutput"><div class="empty">Add subjects, then generate your personalised plan.</div></div>
+ <div class="sectionhead"><h2>Exam countdown</h2></div>
+ <div class="card">
+  <label for="examName">Exam or test name</label><input id="examName" maxlength="50" placeholder="e.g. Science unit test">
+  <label for="examDate">Exam date</label><input id="examDate" type="date">
+  <button id="saveExam" style="width:100%;margin-top:10px">Save exam date</button>
+  <div id="examResult" class="smallmuted" style="margin-top:10px">No exam saved.</div>
+ </div>
+</section>
+
+<section id="tasksPage" class="page">
+ <div class="sectionhead"><h2>Homework & assignments</h2><span class="smallmuted">One step at a time</span></div>
+ <div class="card">
+  <label for="taskInput">What do you need to do?</label><input id="taskInput" maxlength="100" placeholder="e.g. Complete exercise 4">
+  <div class="two"><div><label for="taskSubject">Subject</label><select id="taskSubject"><option value="">General</option></select></div><div><label for="taskDue">Due date (optional)</label><input id="taskDue" type="date"></div></div>
+  <button id="addTask" style="width:100%;margin-top:12px">Add homework task</button>
+ </div>
+ <div class="sectionhead"><h2>Your task list</h2><span class="smallmuted" id="taskSummary">0 tasks</span></div>
+ <div id="taskList"><div class="empty">Nothing here yet. Add your first task.</div></div>
+</section>
+<p class="foot">StudyFlow 2.0 prototype. Your information is saved in this browser on this device only. It is not synced to an account or cloud. Do not enter private information. The planner is a suggested routine, not a school timetable or a guarantee of results.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const load=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
+const save=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
+let tasks=load('sf_tasks',[]),revisions=load('sf_revisions',[]),exam=load('sf_exam',null);
+let subjects=load('sf2_subjects',[]);
+let plan=load('sf2_plan',null);
+tasks=tasks.map(t=>({...t,createdAt:t.createdAt||null,completedAt:t.completedAt||null,subject:t.subject||'',due:t.due||''}));
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function updateTaskSubjectOptions(){const s=$('taskSubject');const old=s.value;s.innerHTML='<option value="">General</option>';subjects.forEach(x=>{const o=document.createElement('option');o.value=x.name;o.textContent=x.name;s.append(o)});s.value=old}
+function renderSubjects(){
+ const root=$('subjectList');root.innerHTML='';
+ if(!subjects.length)root.innerHTML='<div class="empty">Add the subjects you are studying.</div>';
+ subjects.forEach((s,i)=>{const el=document.createElement('div');el.className='subjectrow';const info=document.createElement('div');const name=document.createElement('strong');name.textContent=s.name;const tag=document.createElement('span');tag.className='smallmuted';tag.textContent=s.priority+' priority';info.append(name,tag);const del=document.createElement('button');del.className='danger';del.textContent='Remove';del.onclick=()=>{subjects.splice(i,1);save('sf2_subjects',subjects);renderSubjects();updateTaskSubjectOptions();};el.append(info,del);root.append(el)});
+ updateTaskSubjectOptions();
+}
+$('addSubject').onclick=()=>{const name=$('subName').value.trim();if(!name)return;if(subjects.some(s=>s.name.toLowerCase()===name.toLowerCase())){alert('That subject is already on your list.');return}subjects.push({name,priority:$('subPriority').value});save('sf2_subjects',subjects);$('subName').value='';renderSubjects();};
+function renderTasks(){
+ const root=$('taskList');root.innerHTML='';const home=$('homeTasks');home.innerHTML='';
+ if(!tasks.length){root.innerHTML='<div class="empty">Nothing here yet. Add your first task.</div>';home.innerHTML='<div class="empty">No tasks yet.</div>'}
+ tasks.forEach((t,i)=>{
+  const el=document.createElement('div');el.className='task'+(t.done?' done':'');
+  const info=document.createElement('span');info.textContent=t.text;
+  const meta=document.createElement('small');meta.className='taskmeta';meta.textContent=[t.subject||'General',t.due?'Due '+t.due:''].filter(Boolean).join(' · ');info.append(meta);
+  const complete=document.createElement('button');complete.className=t.done?'secondary':'small';complete.textContent=t.done?'Completed ✓':'Mark complete';complete.setAttribute('aria-label',t.done?'Mark task incomplete':'Mark task complete');
+  complete.onclick=()=>{tasks[i].done=!tasks[i].done;tasks[i].completedAt=tasks[i].done?new Date().toISOString():null;save('sf_tasks',tasks);renderAll()};
+  const del=document.createElement('button');del.className='danger';del.textContent='Delete';del.onclick=()=>{tasks.splice(i,1);save('sf_tasks',tasks);renderAll()};
+  el.append(info,complete,del);root.append(el);
+  if(!t.done&&home.children.length<4){
+   const clone=document.createElement('div');clone.className='task';
+   const text=document.createElement('span');text.textContent=t.text;
+   const doneBtn=document.createElement('button');doneBtn.className='small';doneBtn.textContent='Complete';
+   doneBtn.onclick=()=>{tasks[i].done=true;tasks[i].completedAt=new Date().toISOString();save('sf_tasks',tasks);renderAll()};
+   clone.append(text,doneBtn);home.append(clone);
+  }
+ });
+ $('taskSummary').textContent=tasks.length+' task'+(tasks.length===1?'':'s');$('statDone').textContent=tasks.filter(t=>t.done).length;$('statLeft').textContent=tasks.filter(t=>!t.done).length;
+}
+$('addTask').onclick=()=>{const text=$('taskInput').value.trim();if(!text)return;tasks.push({text,subject:$('taskSubject').value,due:$('taskDue').value,done:false,createdAt:new Date().toISOString(),completedAt:null});save('sf_tasks',tasks);$('taskInput').value='';$('taskDue').value='';renderAll()};
+$('taskInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('addTask').click()});
+function renderProgress(){
+ const total=revisions.length,done=revisions.filter(r=>r.done).length;$('statRevision').textContent=done+'/'+total;
+ const now=new Date();const start=new Date(now);start.setHours(0,0,0,0);start.setDate(start.getDate()-((start.getDay()+6)%7));const end=new Date(start);end.setDate(end.getDate()+7);
+ const completed=tasks.filter(t=>t.done&&t.completedAt&&new Date(t.completedAt)>=start&&new Date(t.completedAt)<end).length;
+ const pct=tasks.length?Math.round(tasks.filter(t=>t.done).length/tasks.length*100):0;$('weekPercent').textContent=pct+'%';$('weekBar').style.width=pct+'%';
+ $('weekText').textContent=completed+' task'+(completed===1?'':'s')+' completed this week · '+pct+'% of all your homework completed.';
+}
+function examText(){if(!exam)return 'No exam saved yet.';const d=new Date(exam.date+'T00:00:00');const now=new Date();now.setHours(0,0,0,0);const days=Math.ceil((d-now)/86400000);return exam.name+' · '+(days<0?'Date has passed':days===0?'Today':days+' day'+(days===1?'':'s')+' to go')}
+function renderExam(){ $('examResult').textContent=examText();$('homeExam').textContent=exam?examText():'No exam saved. Add one in the Study planner.'; }
+$('saveExam').onclick=()=>{const name=$('examName').value.trim(),date=$('examDate').value;if(!name||!date)return;exam={name,date};save('sf_exam',exam);renderExam()};
+function generatePlan(){
+ if(!subjects.length){$('planOutput').innerHTML='<div class="empty">Add at least one subject first in the Subjects tab.</div>';return}
+ const minutes=Number($('hours').value),days=Number($('days').value),focus=$('planFocus').value;
+ const sorted=[...subjects].sort((a,b)=>({ 'Needs attention':0,'High':1,'Normal':2}[a.priority]-({'Needs attention':0,'High':1,'Normal':2}[b.priority])));
+ const labels=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];let out='';
+ for(let d=0;d<days;d++){
+  const a=sorted[(d*2)%sorted.length],b=sorted.length>1?sorted[(d*2+1)%sorted.length]:null;
+  let first=Math.round(minutes*(b?0.6:1));let second=minutes-first;
+  const title=focus==='exam'?'Exam preparation':focus==='catchup'?'Catch-up and practice':'Balanced revision';
+  out+='<div class="planitem"><strong>'+labels[d]+' · '+title+'</strong><small>'+first+' min · '+escapeHtml(a.name)+' ('+(a.priority==='Needs attention'?'priority focus':'revision')+')</small>';
+  if(b)out+='<br><small>'+second+' min · '+escapeHtml(b.name)+'</small>';
+  out+='<br><small>Finish with 5 minutes recalling what you learned.</small></div>';
+ }
+ $('planOutput').innerHTML=out;plan={minutes,days,focus,subjects:sorted.map(s=>s.name),created:new Date().toISOString()};save('sf2_plan',plan);
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('makePlan').onclick=generatePlan;
+function renderAll(){renderSubjects();renderTasks();renderProgress();renderExam()}
+if(exam){$('examName').value=exam.name;$('examDate').value=exam.date}
+renderAll();if(plan){$('hours').value=String(plan.minutes);$('days').value=String(plan.days);$('planFocus').value=plan.focus;generatePlan()}
+</script></body></html>
